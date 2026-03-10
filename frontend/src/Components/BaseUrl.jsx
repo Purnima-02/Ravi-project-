@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const BaseUrl = axios.create({
-  baseURL: "http://localhost:8082",
+  baseURL: "http://13.51.113.2:8082",
 });
 
 // ✅ SAFE JWT INTERCEPTOR

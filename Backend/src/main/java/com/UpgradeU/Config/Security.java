@@ -35,8 +35,9 @@ public class Security {
 		http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
 		http.authorizeHttpRequests(req -> req
-				.requestMatchers("/login/**", "/error", "/getimage/**")
+				.requestMatchers("/", "/login/**", "/error", "/getimage/**")
 				.permitAll()
+				.requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
 				.anyRequest()
 				.authenticated());
 		http.sessionManagement(ses -> ses.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
@@ -63,7 +64,7 @@ public class Security {
 	public CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration config = new CorsConfiguration();
 		config.setAllowCredentials(true);
-		config.addAllowedOrigin("*");
+		config.addAllowedOriginPattern("*");
 //		http://localhost:5173
 		config.addAllowedHeader("*");
 		config.addAllowedMethod("*");
